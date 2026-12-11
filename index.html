@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Система скомпрометирована</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            /* Блокируем выделение текста, чтобы нельзя было скопировать */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+        .blink {
+            animation: blink-animation 1s steps(5, start) infinite;
+        }
+        @keyframes blink-animation {
+            to { visibility: hidden; }
+        }
+        .container {
+            border: 2px solid #00ff00;
+            padding: 20px;
+            max-width: 600px;
+            margin: 50px auto;
+            box-shadow: 0 0 20px #00ff00;
+            position: relative;
+        }
+        h1 { text-align: center; }
+        .code {
+            background: #111;
+            padding: 10px;
+            height: 200px;
+            overflow-y: hidden;
+        }
+        /* Оверлей, который блокирует экран */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            color: red;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 1s ease;
+        }
+        #unlock-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #00ff00;
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Этот блок перекрывает весь экран на 10 секунд -->
+    <div id="lock-screen">
+        <p class="blink">ВНИМАНИЕ! СИСТЕМА ЗАБЛОКИРОВАНА</p>
+        <p id="timer-text">Ожидайте 10 секунд...</p>
+        <button id="unlock-btn">Разблокировать</button>
+    </div>
+
+    <div class="container">
+        <h1>WARNING: SYSTEM COMPROMISED</h1>
+        <div class="code" id="terminal"></div>
+        <p class="blink" style="text-align: center; font-weight: bold; color: red;">ДОСТУП ПОЛУЧЕН. ВСЕ ДАННЫЕ СКОПИРОВАНЫ.</p>
+        <p style="text-align: center;">Это всего лишь шутка. Ничего не взломано.</p>
+    </div>
+
+    <script>
+        // Логика для терминала
+        const terminal = document.getElementById('terminal');
+        const messages = [
+            "Initializing exploit...",
+            "Bypassing firewall... [OK]",
+            "Injecting payload... [OK]",
+            "Accessing camera... [OK]",
+            "Reading SMS database... [OK]",
+            "Downloading contacts... [OK]",
+            "Location tracking enabled... [OK]",
+            "Uploading data to server... [OK]",
+            "Wiping traces..."
+        ];
+
+        let i = 0;
+        function typeMessage() {
+            if (i < messages.length) {
+                terminal.innerHTML += "<p>> " + messages[i] + "</p>";
+                terminal.scrollTop = terminal.scrollHeight;
+                i++;
+                setTimeout(typeMessage, 500); // Ускорил вывод строк
+            }
+        }
+        
+        // Логика для блокировки экрана
+        const lockScreen = document.getElementById('lock-screen');
+        const timerText = document.getElementById('timer-text');
+        const unlockBtn = document.getElementById('unlock-btn');
+        let seconds = 10;
+
+        // Запускаем вывод текста
+        typeMessage();
+
+        // Запускаем таймер
+        const countdown = setInterval(() => {
+            seconds--;
+            timerText.innerText = `Ожидайте ${seconds} секунд...`;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                timerText.style.display = 'none';
+                // Вместо того чтобы просто исчезнуть, показываем кнопку
+                unlockBtn.style.display = 'block'; 
+            }
+        }, 1000);
+
+        // По нажатию на кнопку скрываем блокировку
+        unlockBtn.addEventListener('click', () => {
+            lockScreen.style.opacity = '0';
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+            }, 1000); // Ждем, пока пройдет анимация исчезновения
+        });
+    </script>
+</body>
+</html>
